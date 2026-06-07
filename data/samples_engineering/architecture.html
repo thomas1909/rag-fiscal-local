@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Platform Architecture Overview</title>
+  <style>body { font-family: sans-serif; }</style>
+</head>
+<body>
+  <h1>Platform Architecture Overview</h1>
+  <p>The platform is a set of small services communicating over an internal
+  service mesh. Each service owns its own data and exposes a versioned HTTP API.
+  Services never share a database; cross-service reads go through APIs so that
+  ownership boundaries stay clear.</p>
+
+  <h2>Ingestion Service</h2>
+  <p>The ingestion service receives documents, normalizes them to plaintext, and
+  splits them into chunks for indexing. It enforces a strict token limit on each
+  chunk so that downstream embedding never silently truncates content.</p>
+
+  <h2>Search Service</h2>
+  <p>The search service runs hybrid retrieval. It combines a dense vector search
+  with a sparse keyword search and fuses the two ranked lists with reciprocal rank
+  fusion. A cross-encoder then reranks the fused candidates before they are
+  returned to the caller.</p>
+
+  <h2>Gateway</h2>
+  <p>The gateway is the single entry point for external traffic. It handles
+  authentication, rate limiting, and request routing to the appropriate service.
+  The gateway is the only service exposed outside the mesh; everything else is
+  reachable only from within the cluster.</p>
+
+  <script>console.log("this script and its text must be stripped");</script>
+</body>
+</html>

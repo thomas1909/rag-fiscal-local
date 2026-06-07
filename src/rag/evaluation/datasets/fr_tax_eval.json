@@ -1,0 +1,163 @@
+[
+  {
+    "id": "bareme_tranches",
+    "question": "Quel est le barème progressif de l'impôt sur le revenu applicable aux revenus de 2025 ?",
+    "answer": "Un barème progressif à cinq tranches, aux taux de 0 %, 11 %, 30 %, 41 % et 45 %.",
+    "relevant": [
+      {"source_file": "particuliers_vosdroits_F1419.pdf", "page": 1},
+      {"source_file": "Brochure-IR-2026.pdf", "page": 53}
+    ]
+  },
+  {
+    "id": "plafond_quotient_familial",
+    "question": "Quel est le plafond de l'avantage procuré par une demi-part supplémentaire du quotient familial ?",
+    "answer": "1 807 € par demi-part supplémentaire.",
+    "relevant": [
+      {"source_file": "Brochure-IR-2026.pdf", "page": 53},
+      {"source_file": "Brochure-IR-2026.pdf", "page": 382}
+    ]
+  },
+  {
+    "id": "decote_seuil_personne_seule",
+    "question": "En dessous de quel montant d'impôt brut la décote s'applique-t-elle pour une personne seule ?",
+    "answer": "Lorsque l'impôt brut est inférieur à 1 840 € pour une personne seule.",
+    "relevant": [
+      {"source_file": "Brochure-IR-2026.pdf", "page": 62}
+    ]
+  },
+  {
+    "id": "micro_foncier_seuil",
+    "question": "Quel est le seuil d'application du régime micro-foncier ?",
+    "answer": "15 000 € de revenus fonciers bruts par an.",
+    "relevant": [
+      {"source_file": "19-decla_rev_fonciers_333a355.pdf", "page": 1},
+      {"source_file": "Brochure-IR-2026.pdf", "page": 159}
+    ]
+  },
+  {
+    "id": "deficit_foncier_imputation",
+    "question": "Dans quelle limite un déficit foncier est-il imputable sur le revenu global ?",
+    "answer": "10 700 € par an (limite portée à 21 400 € pour certaines dépenses de rénovation énergétique).",
+    "relevant": [
+      {"source_file": "particuliers_vosdroits_F1991.pdf", "page": 2},
+      {"source_file": "19-decla_rev_fonciers_333a355.pdf", "page": 22},
+      {"source_file": "19-decla_rev_fonciers_333a355.pdf", "page": 23}
+    ]
+  },
+  {
+    "id": "case_4ba_revenus_fonciers",
+    "question": "Où reporter le bénéfice foncier déterminé sur la déclaration 2044 ?",
+    "answer": "En case 4BA de la déclaration de revenus n° 2042.",
+    "relevant": [
+      {"source_file": "19-decla_rev_fonciers_333a355.pdf", "page": 23},
+      {"source_file": "Brochure-IR-2026.pdf", "page": 364}
+    ]
+  },
+  {
+    "id": "credit_garde_enfant",
+    "question": "Quel est le taux et le plafond du crédit d'impôt pour frais de garde d'un jeune enfant hors du domicile ?",
+    "answer": "50 % des sommes versées, dans la limite de 3 500 € par enfant.",
+    "relevant": [
+      {"source_file": "particuliers_vosdroits_F8.pdf", "page": 2},
+      {"source_file": "Brochure-IR-2026.pdf", "page": 60},
+      {"source_file": "Brochure-IR-2026.pdf", "page": 383}
+    ]
+  },
+  {
+    "id": "salarie_a_domicile_plafond",
+    "question": "Quel est le plafond des dépenses ouvrant droit à l'avantage fiscal pour l'emploi d'un salarié à domicile ?",
+    "answer": "12 000 €, majoré de 1 500 € par personne (plafond maximal 15 000 €), porté à 15 000 € la première année ; taux de 50 %.",
+    "relevant": [
+      {"source_file": "Brochure-IR-2026.pdf", "page": 60},
+      {"source_file": "Brochure-IR-2026.pdf", "page": 383}
+    ]
+  },
+  {
+    "id": "micro_bic_abattement_ventes",
+    "question": "Quel est le taux d'abattement forfaitaire du régime micro-BIC pour les activités de vente de marchandises ?",
+    "answer": "71 % pour les ventes (50 % pour les prestations de services).",
+    "relevant": [
+      {"source_file": "Brochure-IR-2026.pdf", "page": 165}
+    ]
+  },
+  {
+    "id": "micro_bic_limite_ventes",
+    "question": "Quelle est la limite de chiffre d'affaires du régime micro-BIC pour les activités de vente ?",
+    "answer": "188 700 €.",
+    "relevant": [
+      {"source_file": "Brochure-IR-2026.pdf", "page": 56},
+      {"source_file": "Brochure-IR-2026.pdf", "page": 219}
+    ]
+  },
+  {
+    "id": "meuble_tourisme_classe",
+    "question": "Quel abattement s'applique aux meublés de tourisme classés et dans quelle limite de recettes ?",
+    "answer": "50 % dans la limite de 77 700 € (contre 30 % et 15 000 € pour les meublés non classés).",
+    "relevant": [
+      {"source_file": "Brochure-IR-2026.pdf", "page": 46}
+    ]
+  },
+  {
+    "id": "deuxieme_tranche_bareme",
+    "question": "Quelle est la limite supérieure de la deuxième tranche du barème pour les revenus de 2025 ?",
+    "answer": "29 574 €.",
+    "relevant": [
+      {"source_file": "04-declaration_revenus_64a73.pdf", "page": 2}
+    ]
+  },
+  {
+    "id": "pension_alimentaire_enfant",
+    "question": "Une pension alimentaire versée à un enfant est-elle déductible et à quelle condition ?",
+    "answer": "Oui, si elle correspond à l'exécution d'une obligation alimentaire.",
+    "relevant": [
+      {"source_file": "particuliers_vosdroits_F2.pdf", "page": 1},
+      {"source_file": "particuliers_vosdroits_F2.pdf", "page": 2},
+      {"source_file": "Brochure-IR-2026.pdf", "page": 228}
+    ]
+  },
+  {
+    "id": "pension_alimentaire_ascendant",
+    "question": "Peut-on déduire une pension alimentaire versée à un parent ou grand-parent dans le besoin ?",
+    "answer": "Oui, au titre de l'obligation alimentaire envers un ascendant dans le besoin.",
+    "relevant": [
+      {"source_file": "particuliers_vosdroits_F444.pdf", "page": 1},
+      {"source_file": "Brochure-IR-2026.pdf", "page": 229}
+    ]
+  },
+  {
+    "id": "pas_taux_personnalise",
+    "question": "Qu'est-ce que le taux personnalisé du prélèvement à la source ?",
+    "answer": "Le taux de prélèvement calculé par l'administration à partir de la déclaration de revenus du foyer.",
+    "relevant": [
+      {"source_file": "Brochure-IR-2026.pdf", "page": 51},
+      {"source_file": "particuliers_vosdroits_F34009.pdf", "page": 1}
+    ]
+  },
+  {
+    "id": "frais_professionnels_forfait",
+    "question": "Comment sont déduits les frais professionnels des salaires : forfait ou frais réels ?",
+    "answer": "Déduction forfaitaire de 10 % par défaut, ou déduction des frais réels sur option.",
+    "relevant": [
+      {"source_file": "particuliers_vosdroits_F1989.pdf", "page": 1},
+      {"source_file": "Brochure-IR-2026.pdf", "page": 108}
+    ]
+  },
+  {
+    "id": "avantage_nature_personne_recueillie",
+    "question": "Dans quelle limite peut-on déduire l'avantage en nature (logement, nourriture) consenti à une personne dans le besoin sous son toit ?",
+    "answer": "Dans la limite de 4 075 €.",
+    "relevant": [
+      {"source_file": "Brochure-IR-2026.pdf", "page": 119}
+    ]
+  },
+  {
+    "id": "rattachement_enfant_majeur",
+    "question": "Un enfant majeur peut-il être rattaché au foyer fiscal de ses parents ?",
+    "answer": "Oui, sous conditions (notamment de moins de 25 ans s'il est étudiant) ; le rattachement n'est pas reconduit automatiquement.",
+    "relevant": [
+      {"source_file": "Brochure-IR-2026.pdf", "page": 83},
+      {"source_file": "particuliers_vosdroits_F3085.pdf", "page": 1},
+      {"source_file": "04-declaration_revenus_64a73.pdf", "page": 10}
+    ]
+  }
+]

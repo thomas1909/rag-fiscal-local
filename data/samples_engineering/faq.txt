@@ -1,0 +1,28 @@
+Platform FAQ
+
+How do I reset my local database?
+Stop the dev stack, remove the named database volume, and re-run the bootstrap
+script. The script will recreate the database and reseed it with anonymized
+sample data. You will lose any local changes to the data, so export anything you
+need first.
+
+How long does production access take?
+Production access is granted after you have shipped at least three changes to
+staging and completed the security training module. Once those are done, your
+onboarding buddy files the request and it is usually approved within a day.
+
+What do I do when I get paged?
+Acknowledge the page within fifteen minutes. Most pages are caused by a bad
+deploy, so check the most recent rollout first. If a recent deploy is the cause,
+roll it back; the rollback is a single click and takes about two minutes. After
+the system is healthy, open an incident ticket and investigate the root cause.
+
+Why did my merge request not deploy?
+Only merges to main trigger a deployment. If your merge request was merged into a
+feature branch, it will not deploy. Also confirm the continuous integration
+pipeline passed; a failed pipeline blocks the rollout.
+
+Who reviews my first change?
+Your onboarding buddy is assigned as the default reviewer during your first week.
+Every merge request needs at least one human review in addition to passing the
+linter and the unit test suite.

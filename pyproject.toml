@@ -1,0 +1,79 @@
+[project]
+name = "rag-docs"
+version = "0.1.0"
+description = "Fully-local RAG over internal documentation: hybrid retrieval (dense + BM25), Reciprocal Rank Fusion, cross-encoder reranking, and grounded generation with verified inline citations. No cloud APIs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Thomas Berner" }]
+
+dependencies = [
+    # --- LLM + embeddings: local Ollama only (OpenAI-compatible endpoint) ---
+    "ollama>=0.3.0",
+    "httpx>=0.27.0",
+    # --- Vector store (file-based, local) ---
+    "chromadb>=0.5.5",
+    # --- Sparse retrieval ---
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26.0",
+    # --- Document loading (multi-format) ---
+    "pypdf>=4.2.0",
+    # Layout-aware table extraction (keeps numeric-grid figures with their headers).
+    "pdfplumber>=0.11.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.2.0",
+    "markdown-it-py>=3.0.0",
+    # --- Cross-encoder reranker (local model via sentence-transformers) ---
+    "sentence-transformers>=3.0.0",
+    # --- Tokenizer: mxbai-embed-large's real WordPiece tokenizer (cap enforcement) ---
+    "transformers>=4.40.0",
+    # --- API ---
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    # --- Config + validation ---
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.5.0",
+]
+# Optional Streamlit dashboard over the live HTTP API (kept out of the core deps
+# so the offline RAG install stays lean). Install: uv sync --extra dashboard.
+dashboard = [
+    "streamlit>=1.36.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag"]
+
+# ----------------------------------------------------------------------------
+# Tooling
+# ----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra -q --strict-markers"
+asyncio_mode = "auto"
+markers = [
+    "integration: tests that require a running Ollama instance (deselect with -m 'not integration')",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["rag"]

@@ -1,0 +1,72 @@
+# Dockerised RAG stack: FastAPI API + Streamlit dashboard.
+#
+# Ollama runs on the HOST (`ollama serve`), NOT as a service here, so the same
+# models + GPU are shared with local dev. On a 4GB GPU run the host Ollama with
+# OLLAMA_KEEP_ALIVE=0 so it evicts the embedder before loading the generator.
+#
+# Quick start (one command):
+#   ./scripts/seed.sh           # or:  pwsh scripts/seed.ps1   (Windows)
+# or manually:
+#   docker compose build
+#   docker compose run --rm seed   # ingest the corpus into the Chroma volume
+#   docker compose up -d           # API on :8000, dashboard on :8501
+#
+# Requires Docker Compose >= v2.24 (for the optional-env_file syntax below).
+
+# Shared config for containers that must reach the host's Ollama and the
+# persisted data + HF-model volumes (the API and the one-off seed job).
+x-host-ollama: &host-ollama
+  env_file:
+    # A .env is OPTIONAL — config.py defaults already match .env.example.
+    - path: .env
+      required: false
+  environment:
+    # Override so the container reaches the host's Ollama regardless of .env.
+    OLLAMA_BASE_URL: http://host.docker.internal:11434
+  extra_hosts:
+    # Required on Linux; a no-op on Docker Desktop (macOS/Windows).
+    - "host.docker.internal:host-gateway"
+  volumes:
+    # Persist the ChromaDB store + source docs, and the HF model cache. Set
+    # HF_CACHE_DIR to an existing host cache (e.g. C:/Users/you/.cache/huggingface)
+    # to reuse already-downloaded models and skip the ~2GB reranker download.
+    - ./data:/app/data
+    - ${HF_CACHE_DIR:-./.hf_cache}:/app/hf_cache
+
+services:
+  api:
+    <<: *host-ollama
+    build:
+      context: .
+      target: api
+    image: rag-tax-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+    image: rag-tax-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      # The dashboard talks to the API over the compose network, not the host.
+      RAG_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # One-off corpus ingestion into the shared Chroma volume. Profile-gated so it
+  # is NOT started by `docker compose up`. Run it explicitly (needs host Ollama):
+  #   docker compose run --rm seed
+  seed:
+    <<: *host-ollama
+    build:
+      context: .
+      target: api
+    image: rag-tax-api
+    profiles: ["seed"]
+    command: ["python", "scripts/ingest.py", "--reset"]
